@@ -2,7 +2,7 @@
 
 Paired satellite–in-situ chlorophyll-a (Chl-a) dataset for **32 small inland reservoirs** in Extremadura, southwestern Spain (2017–2022). For each in-situ measurement, Chl-a was retrieved from Sentinel-2 MSI Level-1C imagery atmospherically corrected with three processors of the C2-Net family (C2RCC, C2X, C2XC) in ESA SNAP, using a 7×7-pixel maximum-value estimator.
 
-This repository accompanies a data descriptor submitted to *IEEE Data Descriptions*, associated with the related research article Torrecilla-Pinero et al. (2026), *Int. J. Appl. Earth Obs. Geoinf.* 152, 105415 (https://doi.org/10.1016/j.jag.2026.105415).
+This repository accompanies a data descriptor submitted to *IEEE Data Descriptions*.
 
 ## Study area
 
@@ -24,9 +24,9 @@ All files are UTF-8 encoded and the decimal separator is a point.
 
 ## Overview
 
-In-situ Chl-a was measured by the Junta de Extremadura between 2017 and 2022, in two campaigns per year (June and November). A total of 138 in-situ measurements were collected; the 94 for which a cloud-free Sentinel-2 acquisition was available within ±48 h of the sample form the complete satellite–in-situ pairs in `samples.csv`. The reservoirs span mesotrophic to hypertrophic states and include extreme bloom events (up to 332 µg/L).
+In-situ Chl-a was measured by the Junta de Extremadura between 2017 and 2022, in two campaigns per year, summer (July–September) and autumn (October–December). A total of 138 in-situ measurements were collected; the 94 for which a cloud-free Sentinel-2 acquisition was available, within ±48 h of the sample whenever possible, form the complete satellite–in-situ pairs in `samples.csv`. The reservoirs span mesotrophic to hypertrophic states and include extreme bloom events (up to 332 µg/L).
 
-**Provenance note on time.** Each of the 94 pairs derives from its own Sentinel-2 product, but the per-record acquisition timestamps were not retained when the table was compiled, so records are identified by campaign rather than by date and the individual temporal offsets cannot be recovered from these files. What is documented is the characterisation reported with the original processing (Cuartero et al., 2023): all 94 images fall inside the ±48 h window and 26% were acquired on the same day as the in-situ sample. Users cannot filter these records by temporal offset; a study for which simultaneity is critical should treat the whole collection as subject to an offset of up to two days.
+**Provenance note on time.** Each of the 94 pairs derives from its own Sentinel-2 product, but the per-record acquisition timestamps were not retained when the table was compiled, so records are identified by campaign rather than by date and the individual temporal offsets cannot be recovered from these files. What is documented is that the ±48 h window was met for the large majority of the pairs (82 of 94), the nearest suitable acquisition falling outside it for the remaining 12, and that 26% of the images were acquired on the same day as the in-situ sample (Cuartero et al., 2023). Users cannot filter these records by temporal offset; a study for which simultaneity is critical should treat the whole collection as subject to an offset of up to two days, and longer for a minority of records.
 
 ## File formats
 
@@ -36,7 +36,7 @@ In-situ Chl-a was measured by the Junta de Extremadura between 2017 and 2022, in
 |---|---|---|
 | `Reservoir` | Reservoir name | — |
 | `Campaign` | Monitoring campaign the record belongs to | `Summer YYYY` / `Autumn YYYY` |
-| `In_situ` | In-situ measured chlorophyll-a | µg/L |
+| `In_situ` | In-situ total chlorophyll-a, bbe FluoroProbe, surface (0–1 m) | µg/L |
 | `C2RCC` | Chl-a from the C2RCC processor | µg/L |
 | `C2X` | Chl-a from the C2X processor | µg/L |
 | `C2XC` | Chl-a from the C2XC processor | µg/L |
@@ -48,7 +48,7 @@ In-situ Chl-a was measured by the Junta de Extremadura between 2017 and 2022, in
 | `Location` | Reservoir name | — |
 | `Samples` | Number of in-situ measurements | — |
 | `Valid Dates` | Cloud-free Sentinel-2 acquisitions (= rows in `samples.csv`) | — |
-| `latitude` | Latitude | °N |
+| `latitude` | Latitude, official IGN reservoir coordinates (not the sampling station) | °N |
 | `longitude` | Longitude (negative = West) | ° |
 | `Basin` | River basin | — |
 | `Construction year` | Year of construction | — |
@@ -73,7 +73,7 @@ In-situ Chl-a was measured by the Junta de Extremadura between 2017 and 2022, in
 | Aliseda | 3 | 2 | 39.412345 | -6.689628 | Tagus | 1978 | 0.06 | 0 | 349 | 24.5 | 8.17 | 14.32 | 8.64 | 11.87 | 2.3835 | Eutrophic |
 | Alpotrel | 3 | 3 | 39.367297 | -7.207824 | Tagus | 1991 | 0.49 | 2 | 500 | 70.0 | 1.00 | 25.00 | 10.40 | 17.84 | 5.9639 | Eutrophic |
 | Arrocerezal | 3 | 2 | 40.389367 | -6.263217 |  |  | 0.03 |  | 556 | 17.3 | 16.33 | 18.95 | 0.73 | 8.79 | 7.5851 | Eutrophic |
-| Brozas | 5 | 4 | 39.621919 | -6.767617 | Tagus | 1959 | 0.25 | 1 | 395 | 50.0 | 1.96 | 113.38 | 36.57 | 56.97 | 28.5719 | Hypertrophic |
+| Brozas | 5 | 4 | 39.616964 | -6.720585 | Tagus | 1959 | 0.25 | 1 | 395 | 50.0 | 1.96 | 113.38 | 36.57 | 56.97 | 28.5719 | Hypertrophic |
 | Burguillos del Cerro | 5 | 4 | 38.404345 | -6.602901 | Guadiana | 1993 | 0.42 | 3 | 470 | 64.8 | 1.17 | 201.10 | 1.90 | 73.69 | 71.0265 | Hypertrophic |
 | Cantalgallo | 3 | 1 | 39.684074 | -5.783065 |  |  | 0.13 |  | 490 | 36.1 | 3.77 | 12.20 | 4.39 | 8.26 | 3.1887 | Eutrophic |
 | El Santo | 3 | 3 | 39.634345 | -7.478031 |  |  | 0.07 |  | 286 | 26.5 | 7.00 | 62.78 | 9.77 | 28.66 | 24.1727 | Hypertrophic |
@@ -97,7 +97,7 @@ In-situ Chl-a was measured by the Junta de Extremadura between 2017 and 2022, in
 | San Marcos | 5 | 5 | 40.122931 | -6.320906 | Tagus | 1997 | 0.33 | 3 | 401 | 57.4 | 1.48 | 35.68 | 6.30 | 23.21 | 9.9878 | Eutrophic |
 | Santa Lucía | 3 | 2 | 39.497937 | -5.465744 |  |  | 0.09 | 1 | 682 | 30.0 | 5.44 | 11.94 | 4.22 | 8.85 | 3.3345 | Eutrophic |
 | Talaván | 11 | 10 | 39.673738 | -6.306319 | Tagus | 1977 | 0.42 | 1 | 360 | 64.8 | 1.17 | 72.17 | 3.00 | 25.42 | 20.7355 | Hypertrophic |
-| Tres Torres | 5 | 4 | 38.093030 | -6.316272 | Tagus | 1973 | 0.3 | 1 | 435 | 54.8 | 1.63 | 331.88 | 49.46 | 169.55 | 113.6788 | Hypertrophic |
+| Tres Torres | 5 | 4 | 39.311494 | -6.233123 | Tagus | 1973 | 0.3 | 1 | 435 | 54.8 | 1.63 | 331.88 | 49.46 | 169.55 | 113.6788 | Hypertrophic |
 
 ## Reference bias correction
 
@@ -120,6 +120,7 @@ This is a starting point and a sanity check, not a recommended retrieval: it is 
 - J. Cáceres-Merino, A. Cuartero, J.A. Torrecilla-Pinero (2024). *Finding Optimal Spatial Window: The Influence of Size on Remote-Sensing-Based Chl-a Prediction in Small Reservoirs.* IEEE J. Sel. Top. Appl. Earth Obs. Remote Sens. 17, 18769–18783. https://doi.org/10.1109/JSTARS.2024.3476970
 - J.A. Torrecilla-Pinero, A. Cuartero, J. Cáceres-Merino, V. Amores-Chaparro, F. Broncano (2026). *Machine learning correction of C2-Net for chlorophyll-a retrieval in optically complex small reservoirs.* Int. J. Appl. Earth Obs. Geoinf. 152, 105415. https://doi.org/10.1016/j.jag.2026.105415
 - V. Amores-Chaparro, F. Broncano-Morgado, P. Fernández-González, A. Cuartero, J. Torrecilla-Pinero (2026). *Monitoring Water Quality in Small Reservoirs Using Sentinel-2 Imagery and Machine Learning.* Eng. Proc. 123(1), 7. https://doi.org/10.3390/engproc2026123007
+- V. Amores-Chaparro, F. Broncano, J.A. Torrecilla-Pinero, A. Cuartero (2026). *Exhaustive feature-subset search for data-driven post-correction of satellite atmospheric processors: a case study on chlorophyll-a retrieval in inland reservoirs.* Front. Artif. Intell. 9. https://doi.org/10.3389/frai.2026.1947948
 
 ## License
 
